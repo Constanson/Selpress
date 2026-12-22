@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Selpress · 选择压力分析 (dN/dS)</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <h1>Selpress <span class="sub">成对选择压力分析 · dN/dS</span></h1>
+    <span id="version" class="version"></span>
+  </header>
+
+  <main>
+    <section class="card">
+      <div class="row">
+        <label class="btn file-label">上传文件
+          <input id="file-input" type="file" accept=".fa,.fasta,.phy,.phylip,.txt,.seq" hidden>
+        </label>
+        <button id="demo-btn" type="button" class="btn secondary">填入示例数据</button>
+        <label class="inline">格式
+          <select id="format-select">
+            <option value="auto">自动识别</option>
+            <option value="fasta">FASTA</option>
+            <option value="phylip">PHYLIP (sequential)</option>
+          </select>
+        </label>
+      </div>
+
+      <textarea id="seq-input" spellcheck="false"
+        placeholder="在此粘贴 FASTA 或 PHYLIP (sequential) 格式的密码子比对序列，例如：&#10;>seqA&#10;ATGAAATTT...&#10;>seqB&#10;ATGAAATTC..."></textarea>
+
+      <div class="row methods">
+        <span class="label">方法：</span>
+        <label><input type="checkbox" id="method-ng86" checked> NG86</label>
+        <label><input type="checkbox" id="method-lwl85" checked> LWL85</label>
+        <label><input type="checkbox" id="method-yn00" checked> YN00 (ML)</label>
+        <button id="run-btn" type="button" class="btn primary">计算 dN / dS</button>
+      </div>
+
+      <div id="error-box" class="error" hidden></div>
+      <p class="hint">
+        要求：密码子对齐的等长序列（长度是 3 的倍数）。含 gap、简并碱基或终止密码子的密码子位点会在每一对比较中自动剔除；
+        多序列会对所有序列对两两计算。YN00 为最大似然法，序列对较多时需要数秒。
+      </p>
+    </section>
+
+    <section id="result-section" class="card" hidden>
+      <div class="row space-between">
+        <div id="summary" class="summary"></div>
+        <div class="row gap">
+          <button id="csv-btn" type="button" class="btn">导出 CSV</button>
+          <button id="json-btn" type="button" class="btn">导出 JSON</button>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table id="result-table">
+          <thead>
+            <tr>
+              <th>序列对</th><th>方法</th><th>dN</th><th>dS</th><th>dN/dS</th>
+              <th>κ</th><th>lnL</th><th>位点数</th>
+            </tr>
+          </thead>
+          <tbody id="result-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="charts-section" class="card" hidden>
+      <div class="charts">
+        <figure>
+          <figcaption>dN/dS（ω）按序列对与方法对比</figcaption>
+          <canvas id="omega-chart"></canvas>
+        </figure>
+        <figure>
+          <figcaption>dN 与 dS 散点（按方法着色）</figcaption>
+          <canvas id="scatter-chart"></canvas>
+        </figure>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    Selpress — 成对选择压力分析（NG86 / LWL85 / YN00）。算法细节与假设见 README；结果仅供研究参考。
+  </footer>
+
+  <script type="module" src="./dist/app.js"></script>
+</body>
+</html>

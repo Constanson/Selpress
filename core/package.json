@@ -1,0 +1,26 @@
+{
+  "name": "selpress",
+  "version": "0.1.0",
+  "description": "Pairwise selection pressure (dN/dS) analysis: NG86, LWL85, YN00",
+  "type": "module",
+  "private": true,
+  "bin": {
+    "selpress": "src/main.ts"
+  },
+  "scripts": {
+    "pretest": "node ../scripts/build-web.mts",
+    "test": "node --test",
+    "typecheck": "tsc --noEmit",
+    "serve": "node src/main.ts serve",
+    "cli": "node src/main.ts run",
+    "build:web": "node ../scripts/build-web.mts",
+    "build:sea": "node ../scripts/build-sea.mts",
+    "fixtures": "node ../scripts/make-fixtures.mts"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "esbuild": "^0.25.0",
+    "postject": "^1.0.0-alpha.6",
+    "typescript": "^5.7.0"
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "note": "Truth values for simulatePair() in core/testlib/simulate.ts; sequences are regenerated deterministically in tests (not stored here).",
+  "scenarios": [
+    {
+      "id": "purifying",
+      "description": "purifying selection recovery (core/test/yn00.test.ts)",
+      "options": {
+        "codons": 800,
+        "kappa": 3,
+        "omega": 0.3,
+        "tau": 1.5,
+        "seed": 1
+      },
+      "truth": {
+        "kappa": 3,
+        "omega": 0.3,
+        "tau": 1.5,
+        "dN": 0.035554958344530985,
+        "dS": 0.11851652781510327,
+        "t": 0.1794678849771565
+      }
+    },
+    {
+      "id": "positive",
+      "description": "positive selection recovery (core/test/yn00.test.ts)",
+      "options": {
+        "codons": 600,
+        "kappa": 1,
+        "omega": 1.5,
+        "tau": 1,
+        "seed": 7
+      },
+      "truth": {
+        "kappa": 1,
+        "omega": 1.5,
+        "tau": 1,
+        "dN": 0.0706799247514107,
+        "dS": 0.04711994983427381,
+        "t": 0.19403386186508942
+      }
+    },
+    {
+      "id": "strong_purifying",
+      "description": "strong purifying selection recovery (core/test/yn00.test.ts)",
+      "options": {
+        "codons": 800,
+        "kappa": 5,
+        "omega": 0.1,
+        "tau": 1.5,
+        "seed": 11
+      },
+      "truth": {
+        "kappa": 5,
+        "omega": 0.1,
+        "tau": 1.5,
+        "dN": 0.01663531308787956,
+        "dS": 0.16635313087879558,
+        "t": 0.1884977156678309
+      }
+    }
+  ]
+}
